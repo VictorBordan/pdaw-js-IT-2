@@ -70,3 +70,52 @@ body {
 .btn-round:active {
     transform: scale(0.95);
 }
+.btn-round.disabled,
+.btn-round:disabled {
+    background-color: #c7c7ce;
+    color: #ffffff;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.count {
+    min-width: 36px;
+    font-size: 32px;
+    font-weight: 700;
+    color: #3a0ca3;
+}
+
+.price-info {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: #555566;
+}
+
+.total {
+    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #111111;
+}
+
+.badge-discount {
+    display: none;
+    margin: 0 0 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: #dff4e6;
+    color: #1b6e38;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.msg-max {
+    display: none;
+    margin: 0 0 14px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: #ffeed6;
+    color: #9a5200;
+    font-size: 14px;
+    font-weight: 700;
+}
