@@ -13,3 +13,25 @@ const ticketCountEl = document.getElementById("ticket-count");
 const totalPriceEl = document.getElementById("total-price");
 const discountBadgeEl = document.getElementById("discount-badge");
 const maxMessageEl = document.getElementById("max-message");
+
+function actualizeazaInterfata() {
+    ticketCountEl.textContent = numarBilete;
+
+    let total = numarBilete * PRET_BILET;
+
+    if (numarBilete >= PRAG_REDUCERE) {
+        total = total * (1 - PROCENT_REDUCERE);
+        discountBadgeEl.style.display = "block";
+    } else {
+        discountBadgeEl.style.display = "none";
+    }
+
+    totalPriceEl.textContent = "Total: " + total + " lei";
+
+    if (numarBilete <= MIN_BILETE) {
+        btnMinus.disabled = true;
+        btnMinus.classList.add("disabled");
+    } else {
+        btnMinus.disabled = false;
+        btnMinus.classList.remove("disabled");
+    }
