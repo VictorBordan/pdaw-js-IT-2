@@ -35,7 +35,7 @@ function actualizeazaInterfata() {
         btnMinus.disabled = false;
         btnMinus.classList.remove("disabled");
     }
-    
+
     if (numarBilete >= MAX_BILETE) {
         btnPlus.disabled = true;
         btnPlus.classList.add("disabled");
@@ -46,3 +46,37 @@ function actualizeazaInterfata() {
         maxMessageEl.style.display = "none";
     }
 }
+function incrementeaza() {
+    if (numarBilete < MAX_BILETE) {
+        numarBilete = numarBilete + 1;
+        actualizeazaInterfata();
+    }
+}
+
+function decrementeaza() {
+    if (numarBilete > MIN_BILETE) {
+        numarBilete = numarBilete - 1;
+        actualizeazaInterfata();
+    }
+}
+
+function reseteaza() {
+    numarBilete = MIN_BILETE;
+    actualizeazaInterfata();
+}
+
+btnPlus.addEventListener("click", incrementeaza);
+btnMinus.addEventListener("click", decrementeaza);
+btnReset.addEventListener("click", reseteaza);
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "ArrowUp") {
+        event.preventDefault();
+        incrementeaza();
+    } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        decrementeaza();
+    }
+});
+
+actualizeazaInterfata();
