@@ -35,3 +35,14 @@ function actualizeazaInterfata() {
         btnMinus.disabled = false;
         btnMinus.classList.remove("disabled");
     }
+    
+    if (numarBilete >= MAX_BILETE) {
+        btnPlus.disabled = true;
+        btnPlus.classList.add("disabled");
+        maxMessageEl.style.display = "block";
+    } else {
+        btnPlus.disabled = false;
+        btnPlus.classList.remove("disabled");
+        maxMessageEl.style.display = "none";
+    }
+}
